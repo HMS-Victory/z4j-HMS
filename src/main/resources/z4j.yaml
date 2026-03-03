@@ -244,6 +244,30 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TicketUpdateResponse'
+  /api/v2/tickets/{ticket_id}/followers:
+    # I think this is everything since this is only a get request
+    get:
+      operationId: ListFollowers
+      tags:
+        - Ticket
+      summary: List Followers
+      description: |-
+        <p>Returns any users who follow the ticket.</p>
+        <h4 id="availability">Availability</h4>
+        <p data-garden-id="typography.paragraph">The <a target="_blank" rel="noopener noreferrer" href="https://support.zendesk.com/hc/en-us/articles/203690846">CCs and Followers</a> feature must be enabled in Zendesk Support.</p>
+        <h4 id="allowed-for">Allowed For</h4>
+        <ul>
+            <li>Agents</li>
+        </ul>
+      parameters:
+        - $ref: '#/components/parameters/TicketId'
+      responses:
+        "200":
+          description: Ticket
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketFollowersResponse'
   /api/v2/locales:
     get:
       operationId: ListLocales
@@ -2436,6 +2460,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/TicketCreateInput'
+    TicketFollowersResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          description: An array of numeric IDs, emails, or objects containing name and email properties.
+          items:
+            $ref: '#/components/schemas/Follower'
     TicketResponse:
       type: object
       properties:
